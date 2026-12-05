@@ -3,8 +3,9 @@ FW_VERSION = 203
 
 TOP_DIR = ../..
 
-AUTOEXEC_BASE = 0x800000
-FIR_BASE = 0x800120
+# 7D loads autoexec.bin to uncached memory, like upstream (and 700D)
+AUTOEXEC_BASE = 0x40800000
+FIR_BASE = 0x40800120
 
 FIRMWARE_ID = 0x80000250
 
