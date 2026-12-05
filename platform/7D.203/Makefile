@@ -28,3 +28,13 @@ ML_SRC_EXTRA_OBJS = \
 
 include ../Makefile
 .DEFAULT_GOAL := $(BUILD_DIR)/cam_complete
+
+# Also build the (small) helper for the master DIGIC, so it keeps
+# compiling.  It is not part of the zip: the master does not load
+# autoexec.bin, see platform/7D_MASTER.203/README.md
+$(BUILD_DIR)/cam_complete: master_build
+
+master_build:
+	$(MAKE) -C $(PLATFORM_DIR)/7D_MASTER.203
+
+.PHONY: master_build

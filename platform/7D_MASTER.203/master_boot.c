@@ -170,7 +170,7 @@ void isrlog(uint32_t isr_id)
     master_isr_log[pos].param = isr_table_param[isr_id];
     master_isr_log[pos].count++;
     
-    clean_d_cache();
+    _clean_d_cache();
 }
 
 
@@ -224,11 +224,7 @@ call_init_funcs( void * priv )
         init_func->entry = PIC_RESOLVE(init_func->entry);
         init_func->name = PIC_RESOLVE(init_func->name);
 #endif
-        DebugMsg( DM_MAGIC, 3,
-            "Calling init_func %s (%x)",
-            init_func->name,
-            (uint32_t) init_func->entry
-        );
+        /* no DebugMsg here: DryosDebugMsg has no stub on master */
         thunk entry = (thunk) init_func->entry;
         entry();
     }
